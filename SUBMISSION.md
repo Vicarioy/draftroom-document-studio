@@ -15,7 +15,7 @@
 
 ## Live product URL
 
-Deploy as the Render web service defined in `render.yaml`. Replace this section with the generated `https://...onrender.com` URL after deployment.
+https://draftroom-document-studio.onrender.com
 
 ## Seeded review users
 
@@ -25,4 +25,4 @@ Deploy as the Render web service defined in `render.yaml`. Replace this section 
 
 ## Walkthrough video URL
 
-To be added after recording.
+To be added after recording. The final public walkthrough URL will be added before assessment submission.
