@@ -42,8 +42,11 @@ const server = http.createServer(async (req, res) => {
       return send(res, 404, { error: 'API route not found' });
     }
     const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
-    const filePath = path.join(root, 'public', file);
-    if (!filePath.startsWith(path.join(root, 'public'))) return send(res, 404, 'Not found', 'text/plain');
+    // The browser upload keeps top-level files at the repository root, so serve
+    // the committed client assets from there as well as from a local public/ dir.
+    const publicRoot = fs.existsSync(path.join(root, 'public')) ? path.join(root, 'public') : root;
+    const filePath = path.join(publicRoot, file);
+    if (!filePath.startsWith(publicRoot)) return send(res, 404, 'Not found', 'text/plain');
     const ext = path.extname(filePath); const type = ext === '.html' ? 'text/html' : ext === '.css' ? 'text/css' : ext === '.js' ? 'text/javascript' : 'text/plain';
     fs.readFile(filePath, (err, buf) => err ? send(res, 404, 'Not found', 'text/plain') : send(res, 200, buf, type));
   } catch (e) { send(res, 400, { error: e.message }); }
