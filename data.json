@@ -1,0 +1,15 @@
+{
+  "documents": [
+    {
+      "id": "b1386235-2fc0-4e8d-bb8b-d526386c3093",
+      "title": "Demo plan",
+      "content": "<h1>Demo plan</h1><p>Saved content.</p>",
+      "ownerId": "victor",
+      "sharedWith": [
+        "amara"
+      ],
+      "createdAt": "2026-12-21T19:35:32.692Z",
+      "updatedAt": "2026-12-21T19:37:23.577Z"
+    }
+  ]
+}
